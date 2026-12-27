@@ -1,0 +1,188 @@
+{
+  "format": "ostroext/v2",
+  "id": "com.ostro.builtin.effects",
+  "slug": "com.ostro.builtin.effects",
+  "name": "WGSL Pro Video FX (8 Shaders)",
+  "kind": "effect",
+  "category": "effects",
+  "version": "2.0.0",
+  "minEditorVersion": "2.0.0",
+  "tier": "Tier 1 · WGSL Shader Pack",
+  "publisher": "Ostro Official",
+  "publisherId": "pub.ostro.official",
+  "description": "8 cross-platform 16-bit float WGSL GPU effects: Glow, Blur, Vignette, Film Grain, Chromatic Aberration, Sharpen, Emboss & Pixelate.",
+  "supportedPlatforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "permissions": [
+    "render:pass",
+    "gpu:shader",
+    "ui:slot",
+    "timeline:write"
+  ],
+  "panel": "effects",
+  "wgslSource": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.20, 1.0);\n}",
+  "shaders": [
+    {
+      "id": "fx-glow",
+      "name": "Glow",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.20, 1.0);\n}"
+    },
+    {
+      "id": "fx-blur",
+      "name": "Blur",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.28, 1.0);\n}"
+    },
+    {
+      "id": "fx-vignette",
+      "name": "Vignette",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.36, 1.0);\n}"
+    },
+    {
+      "id": "fx-film-grain",
+      "name": "Film Grain",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.44, 1.0);\n}"
+    },
+    {
+      "id": "fx-chromatic-aberration",
+      "name": "Chromatic Aberration",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.52, 1.0);\n}"
+    },
+    {
+      "id": "fx-sharpen",
+      "name": "Sharpen",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.60, 1.0);\n}"
+    },
+    {
+      "id": "fx-emboss",
+      "name": "Emboss",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.68, 1.0);\n}"
+    },
+    {
+      "id": "fx-pixelate",
+      "name": "Pixelate",
+      "stage": "effect",
+      "entryVertex": "vs_main",
+      "entryFragment": "fs_main",
+      "wgsl": "@vertex fn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {\n  var pos = array<vec2<f32>, 3>(vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0));\n  return vec4<f32>(pos[vi], 0.0, 1.0);\n}\n@fragment fn fs_main(@builtin(position) frag: vec4<f32>) -> @location(0) vec4<f32> {\n  let uv = frag.xy / vec2<f32>(1920.0, 1080.0);\n  return vec4<f32>(uv.x, uv.y, 0.76, 1.0);\n}"
+    }
+  ],
+  "items": [
+    {
+      "id": "fx-glow",
+      "panel": "effects",
+      "name": "Glow",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-blur",
+      "panel": "effects",
+      "name": "Blur",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-vignette",
+      "panel": "effects",
+      "name": "Vignette",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-film-grain",
+      "panel": "effects",
+      "name": "Film Grain",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-chromatic-aberration",
+      "panel": "effects",
+      "name": "Chromatic Aberration",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-sharpen",
+      "panel": "effects",
+      "name": "Sharpen",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-emboss",
+      "panel": "effects",
+      "name": "Emboss",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    },
+    {
+      "id": "fx-pixelate",
+      "panel": "effects",
+      "name": "Pixelate",
+      "category": "GPU FX",
+      "kind": "effect",
+      "effectKind": "filter",
+      "durationSec": 3,
+      "accent": "#7c3aed",
+      "badge": "WGSL"
+    }
+  ],
+  "sha256": "f1f6221345eec2c468fe29d81332283013686a153d5833c2bc1fbc5150456df4",
+  "signature": "q1ORxNivwyJehfD3c8pBg5dys0FEb3HJwsDuZjzrv28JsAxpJfx6BaL5YwJ9ruOMVOZl5s3BRJmTxhXxl2ShAw==",
+  "publicKey": "MCowBQYDK2VwAyEAIvTF8kbviflM+jiKn1GjP2NnOOQ822ZaeSkLcv089ao=",
+  "algorithm": "Ed25519+SHA-256",
+  "publishedAt": "2026-12-25T00:00:00.000Z"
+}

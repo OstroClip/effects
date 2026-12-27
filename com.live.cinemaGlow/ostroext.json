@@ -1,0 +1,31 @@
+{
+  "id": "com.live.cinemaGlow",
+  "name": "Live Cinema Glow",
+  "version": "1.0.1",
+  "kind": "effect",
+  "category": "effects",
+  "author": "Community Creator",
+  "description": "Cross-platform WGSL effect published from OstroClip",
+  "supportedPlatforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "wgslShader": "@vertex fn vs_main(@builtin(vertex_index) idx: u32) -> @builtin(position) vec4<f32> { return vec4<f32>(f32(idx), 0.0, 0.0, 1.0); }\n@fragment fn fs_main() -> @location(0) vec4<f32> { return vec4<f32>(0.0, 0.9, 1.0, 1.0); }",
+  "format": "ostroext/v2",
+  "slug": "com.live.cinemaGlow",
+  "minEditorVersion": "2.0.0",
+  "tier": "Tier 2 · Community Extension",
+  "publisher": "Community Creator",
+  "publisherId": "pub.community-creator",
+  "permissions": [
+    "ui:slot",
+    "ui:toast",
+    "ext:ostro"
+  ],
+  "sha256": "2cff6511e8d5780b819fb528583ffdd9ed43af06454b8b4e6eee353bb4b8799b",
+  "signature": "NSouZOCva36+4d92P7FF3zV8lWLqlfH91p1OGh5S/gxAXNbLQNTzgjjDIgtLyHnYPGtfszVknPG51Bq3sS/YBg==",
+  "publicKey": "MCowBQYDK2VwAyEAIvTF8kbviflM+jiKn1GjP2NnOOQ822ZaeSkLcv089ao=",
+  "algorithm": "Ed25519+SHA-256",
+  "publishedAt": "2026-12-25T16:30:16.924Z"
+}
